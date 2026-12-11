@@ -58,12 +58,18 @@
 
   <dt>Eventos de uso (nuestra propia medición)</dt>
   <dd>
-    <p>Para saber dónde falla la app y mejorarla, la app y nuestro servidor registran eventos sencillos, como "app abierta", "dibujo capturado" (cámara, fotos o ejemplo), "cuento iniciado", "cuento terminado", "pantalla de compra vista", compras, pruebas y errores. Cada evento contiene su nombre, la hora, la versión de la app, el idioma y la región configurados en tu teléfono, el país de tu cuenta del App Store y unos pocos valores fijos, como un número, una duración o una opción de una lista.</p>
+    <p>Para saber dónde falla la app y mejorarla, la app y nuestro servidor registran eventos sencillos, como "app abierta", "dibujo capturado" (cámara, fotos o ejemplo), "cuento de ejemplo reproducido", "cuento iniciado", "cuento terminado", "recordatorio activado o desactivado" (con la hora elegida), "pantalla de compra vista", compras, pruebas y errores. Cada evento contiene su nombre, la hora, la versión de la app, el idioma y la región configurados en tu teléfono, el país de tu cuenta del App Store y unos pocos valores fijos, como un número, una duración o una opción de una lista.</p>
     <p>Los eventos nunca contienen nombres, texto libre, nada sobre el dibujo, un identificador de publicidad ni un identificador del dispositivo. Solo se envían a nuestro propio servidor, nunca a una empresa de analítica. Se borran a los 400 días, o en el momento en que eliminas la cuenta.</p>
   </dd>
 
-  <dt>Cuentos gratis y Apple DeviceCheck</dt>
-  <dd>Los cuentos gratis se dan una sola vez por iPhone. Para comprobarlo, la app pide a Apple un token de DeviceCheck de un solo uso, y nuestro servidor pregunta a Apple si este dispositivo ya recibió los cuentos gratis y, si no, lo marca. Apple guarda esa marca para nuestra app en el dispositivo; no nos dice quién eres. No guardamos el token ni ningún identificador del dispositivo.</dd>
+  <dt>Aviso de la hora del cuento</dt>
+  <dd>Un recordatorio diario opcional a la hora que elijas. La app lo ofrece una vez cuando termina un cuento, y puedes activarlo, desactivarlo o cambiar la hora en Ajustes. Al activarlo, iOS te pregunta si Moondoodle puede enviarte notificaciones. El recordatorio es una notificación local que iOS programa en tu iPhone: no se crea ningún token de notificaciones push, y ni el recordatorio ni su hora se envían a nuestro servidor, salvo el evento de uso que indica que se activó o desactivó (con la hora).</dd>
+
+  <dt>Créditos gratis y Apple DeviceCheck</dt>
+  <dd>Los créditos gratis que ofrezcamos a usuarios nuevos se dan una sola vez por iPhone. Para comprobarlo, la app pide a Apple un token de DeviceCheck de un solo uso, y nuestro servidor pregunta a Apple si este dispositivo ya recibió créditos gratis y, si no, lo marca. Apple guarda esa marca para nuestra app en el dispositivo; no nos dice quién eres. No guardamos el token ni ningún identificador del dispositivo.</dd>
+
+  <dt>Atribución de Apple Ads</dt>
+  <dd>Una vez por instalación, la app pide al framework AdServices de Apple un token de atribución y lo envía a nuestro servidor, que a su vez lo envía a Apple. Apple solo responde si la app se instaló desde una campaña de Apple Ads y, en ese caso, los identificadores de la campaña, el grupo de anuncios, la palabra clave y el anuncio, el país o la región de la campaña, la fecha en que se tocó el anuncio y el tipo de instalación (por ejemplo, primera descarga o nueva descarga). Guardamos esa respuesta con tu cuenta y también la registramos como evento de uso (si la instalación vino de Apple Ads y la campaña). Ambas cosas se borran con la cuenta. No guardamos el token. No contiene ningún identificador de publicidad ni nada sobre ti, y no necesita el permiso de seguimiento.</dd>
 
   <dt>Límites y costes</dt>
   <dd>Cuántos cuentos ha hecho una cuenta cada día (para el límite diario) y lo que nos ha costado cada análisis y cada cuento. Los totales diarios de todos los usuarios no contienen datos personales.</dd>
@@ -86,16 +92,16 @@
   <dt>RevenueCat — compras dentro de la app</dt>
   <dd>Gestiona las suscripciones y el paquete de créditos. Recibe tu identificador de cuenta anónimo y los registros de compra que facilita Apple (producto, transacción, fechas, renovaciones y reembolsos) y avisa a nuestro servidor cuando corresponden créditos. <a href="https://www.revenuecat.com/privacy">Política de privacidad de RevenueCat</a></dd>
 
-  <dt>Apple — App Store y DeviceCheck</dt>
-  <dd>Apple gestiona los pagos, las suscripciones y los reembolsos a través de tu Apple ID, y opera DeviceCheck como se describe arriba. <a href="https://www.apple.com/es/legal/privacy/">Política de privacidad de Apple</a></dd>
+  <dt>Apple — App Store, DeviceCheck y AdServices</dt>
+  <dd>Apple gestiona los pagos, las suscripciones y los reembolsos a través de tu Apple ID, y opera DeviceCheck y la atribución de Apple Ads (AdServices) como se describe arriba. <a href="https://www.apple.com/es/legal/privacy/">Política de privacidad de Apple</a></dd>
 </dl>
-<p>Estos proveedores pueden tratar datos fuera de tu país, por ejemplo en Japón y Estados Unidos. No vendemos datos, no los compartimos con fines publicitarios y no usamos herramientas de publicidad ni de analítica de terceros.</p>
+<p>Estos proveedores pueden tratar datos fuera de tu país, por ejemplo en Japón y Estados Unidos. No vendemos datos, no los compartimos con fines publicitarios y no usamos herramientas de publicidad ni de analítica de terceros. La atribución de Apple Ads descrita arriba solo nos dice si una instalación vino de una campaña de Apple Ads; no es seguimiento entre apps.</p>
 
 <h2>4. Cuánto tiempo guardamos los datos</h2>
 <ul>
   <li><strong>Foto del dibujo:</strong> no se guarda en nuestros servidores. En tu teléfono, hasta que elimines la cuenta o desinstales la app.</li>
   <li><strong>Audio de la narración en nuestro servidor:</strong> se borra cuando tiene más de 24 horas. En tu teléfono, hasta que elimines la cuenta o desinstales la app.</li>
-  <li><strong>Cuenta, ajustes, análisis, personajes, cuentos, créditos y estado de la suscripción:</strong> hasta que elimines la cuenta.</li>
+  <li><strong>Cuenta, ajustes, análisis, personajes, cuentos, créditos, estado de la suscripción y respuesta de atribución de Apple Ads:</strong> hasta que elimines la cuenta.</li>
   <li><strong>Eventos de uso:</strong> 400 días, o hasta que elimines la cuenta si es antes.</li>
   <li><strong>Registro de avisos de la tienda:</strong> un registro de qué avisos de compra recibimos y qué hicimos con ellos. Cuando eliminas la cuenta, estos registros se conservan como pista de auditoría, pero ya no están vinculados a ninguna cuenta.</li>
   <li><strong>Apple y RevenueCat</strong> guardan sus propios registros de compra según sus políticas. Eliminar tu cuenta de Moondoodle no los borra.</li>
@@ -108,11 +114,11 @@
 
 <h2>6. Tus opciones y derechos</h2>
 <ul>
-  <li>Cambia tus ajustes o quita el apodo cuando quieras en los Ajustes de la app.</li>
+  <li>Cambia tus ajustes, activa o desactiva el aviso de la hora del cuento o quita el apodo cuando quieras en los Ajustes de la app.</li>
   <li>Elimina la cuenta y todos sus datos desde la app (<a href="{{link:account-deletion}}">cómo</a>).</li>
   <li>Según dónde vivas (por ejemplo, con el RGPD en la UE y el Reino Unido), puedes tener derecho a acceder a tus datos, corregirlos, borrarlos o llevártelos, a oponerte a su uso o limitarlo, y a reclamar ante tu autoridad de protección de datos (en España, la AEPD). Escríbenos a <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a>. Como las cuentas son anónimas, puede que te pidamos hacer la solicitud desde la app (por ejemplo, la eliminación) para encontrar los datos correctos.</li>
 </ul>
-<p>Usamos tus datos para prestar el servicio que pides (analizar el dibujo, escribir y narrar cuentos, gestionar créditos y compras) y, en el caso de los eventos de uso y los registros de costes, por nuestro interés legítimo en que la app funcione, sea segura y tenga un coste razonable.</p>
+<p>Usamos tus datos para prestar el servicio que pides (analizar el dibujo, escribir y narrar cuentos, gestionar créditos y compras) y, en el caso de los eventos de uso, los registros de costes y la atribución de Apple Ads, por nuestro interés legítimo en que la app funcione, sea segura y tenga un coste razonable.</p>
 
 <h2>7. Seguridad</h2>
 <p>Los datos viajan por conexiones cifradas. En nuestro servidor, cada cuenta solo puede leer sus propios datos, y las claves de nuestros proveedores se guardan en el servidor, nunca en la app. Ningún sistema es totalmente seguro, pero guardamos pocos datos.</p>
@@ -125,7 +131,7 @@
 
 <!-- page: terms | title: Términos de uso | description: Los términos de uso de Moondoodle: créditos, suscripciones, el paquete de créditos, la cancelación a través de Apple y el EULA estándar de Apple. -->
 <h1>Términos de uso</h1>
-<p class="updated">Última actualización: {{updated}}26 de noviembre de 2026{{/updated}}</p>
+<p class="updated">Última actualización: {{updated}}11 de diciembre de 2026{{/updated}}</p>
 
 <p>Estos términos se aplican a la app Moondoodle para iPhone, de Lorem Software ("nosotros"). Al usar la app los aceptas. El <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Contrato de licencia de usuario final de aplicaciones con licencia (EULA estándar)</a> de Apple también se aplica a tu uso de la app; estos términos lo completan.</p>
 
@@ -148,7 +154,8 @@
 <ul>
   <li><strong>Cada cuento nuevo usa créditos.</strong> La app muestra el coste antes de empezar. Hoy un cuento corto usa 1 crédito y uno largo 2; el narrador premium añade 1. Podemos cambiar estas cantidades, y la app siempre muestra el coste actual. Volver a escuchar un cuento de la biblioteca es gratis.</li>
   <li><strong>Los créditos solo se usan cuando empieza la narración.</strong> Si la narración no puede empezar, los créditos vuelven a tu cuenta.</li>
-  <li><strong>Cuentos gratis:</strong> cada iPhone recibe una vez créditos para 3 cuentos gratis. No se vuelven a dar en el mismo iPhone, tampoco al reinstalar la app ni al eliminar la cuenta.</li>
+  <li><strong>Cuentos de ejemplo:</strong> la app incluye algunos cuentos de ejemplo hechos con nuestras propias ilustraciones. Cualquiera puede escucharlos gratis, sin créditos y sin conexión.</li>
+  <li><strong>Créditos gratis:</strong> los créditos gratis que ofrezcamos a usuarios nuevos se dan una sola vez por iPhone. No se vuelven a dar en el mismo iPhone, tampoco al reinstalar la app ni al eliminar la cuenta.</li>
   <li><strong>Los créditos de suscripción</strong> llegan cada mes mientras la suscripción está activa (hoy 30 créditos al mes), también en el plan anual. Los créditos de suscripción no usados no se acumulan: caducan cuando llegan los del mes siguiente y cuando termina la suscripción.</li>
   <li><strong>Los créditos del paquete</strong> no caducan nunca.</li>
   <li><strong>Orden de uso:</strong> primero los créditos de suscripción, después los gratuitos y por último los del paquete.</li>
@@ -161,7 +168,7 @@
 <ul>
   <li>El precio y el periodo se muestran en la app y en el App Store antes de comprar, en tu moneda local. El pago se carga a tu Apple ID cuando confirmas la compra.</li>
   <li><strong>Renovación automática:</strong> la suscripción se renueva por el mismo periodo y precio salvo que la canceles al menos 24 horas antes de que termine el periodo actual. La renovación se carga a tu Apple ID en las 24 horas anteriores al final del periodo.</li>
-  <li><strong>Prueba gratuita:</strong> cuando un plan ofrece prueba gratuita (actualmente el plan anual, una semana, para nuevos suscriptores que cumplan los requisitos), la pantalla de compra lo indica. Si no cancelas al menos 24 horas antes de que termine la prueba, la suscripción empieza y se te cobra. La parte no usada de una prueba gratuita se pierde al comprar una suscripción.</li>
+  <li><strong>Prueba gratuita:</strong> cuando un plan ofrece prueba gratuita (actualmente el plan anual, una semana, para nuevos suscriptores que cumplan los requisitos), la pantalla de compra lo indica. Durante la prueba gratuita recibes 7 créditos, suficientes para un cuento corto cada noche. Si no cancelas al menos 24 horas antes de que termine la prueba, la suscripción empieza y se te cobra, y los créditos de ese primer mes se completan hasta la cantidad mensual completa del plan (hoy 30 créditos). La parte no usada de una prueba gratuita se pierde al comprar una suscripción.</li>
   <li>Después de cancelar, la suscripción y sus créditos mensuales siguen hasta el final del periodo pagado.</li>
   <li>Borrar la app o eliminar la cuenta <strong>no cancela</strong> la suscripción.</li>
 </ul>
@@ -188,7 +195,7 @@
 <p>Por favor, no:</p>
 <ul>
   <li>subas fotos de personas ni nada que no sea un dibujo;</li>
-  <li>intentes saltarte el límite diario, la comprobación de cuentos gratis, la pregunta para adultos o el pago;</li>
+  <li>intentes saltarte el límite diario, la comprobación de créditos gratis, la pregunta para adultos o el pago;</li>
   <li>copies, hagas ingeniería inversa, sobrecargues o uses de forma indebida la app o nuestros servidores;</li>
   <li>uses la app para intentar crear contenido dañino o inapropiado.</li>
 </ul>
@@ -209,7 +216,7 @@
 <h2>13. Contacto</h2>
 <p>Lorem Software · <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a></p>
 
-<!-- page: support | title: Ayuda | description: Contacta con la ayuda de Moondoodle y encuentra respuestas sobre cuentos gratis, créditos, restaurar compras, cancelar y eliminar la cuenta. -->
+<!-- page: support | title: Ayuda | description: Contacta con la ayuda de Moondoodle y encuentra respuestas sobre cómo probar la app gratis, créditos, restaurar compras, cancelar y eliminar la cuenta. -->
 <h1>Ayuda</h1>
 <p class="lead">Estaremos encantados de ayudarte.</p>
 <div class="note">
@@ -220,9 +227,9 @@
 <h2>Preguntas frecuentes</h2>
 
 <details>
-  <summary>¿Cómo funcionan los cuentos gratis?</summary>
+  <summary>¿Puedo probar Moondoodle gratis?</summary>
   <div>
-    <p>Cada iPhone recibe créditos para 3 cuentos gratis la primera vez que se usa la app en él. Se dan una sola vez por iPhone, así que no vuelven al reinstalar la app ni al eliminar la cuenta. La app necesita estar conectada un momento para comprobarlo con Apple.</p>
+    <p>Sí. La app incluye algunos cuentos de ejemplo hechos con nuestras propias ilustraciones, que cualquiera puede escuchar gratis, sin créditos y sin conexión. El plan anual empieza con una prueba gratuita de una semana para nuevos suscriptores que cumplan los requisitos; durante la prueba recibes 7 créditos, un cuento corto cada noche. Si no quieres continuar, cancela al menos 24 horas antes de que termine la prueba (ver abajo).</p>
   </div>
 </details>
 
@@ -230,7 +237,7 @@
   <summary>¿Qué son los créditos?</summary>
   <div>
     <p>Cada cuento nuevo usa créditos, y la app muestra el coste antes de empezar. Hoy un cuento corto usa 1 crédito, uno largo 2, y el narrador premium 1 más. Los créditos solo se usan cuando empieza la narración; si no puede empezar, te los devolvemos. Volver a escuchar un cuento de la biblioteca siempre es gratis.</p>
-    <p>Consigues créditos con los cuentos gratis, con una suscripción mensual o anual (una cantidad mensual que no se acumula) o con el paquete de 10 créditos (no caduca). Más detalles en los <a href="{{link:terms}}">Términos de uso</a>.</p>
+    <p>Consigues créditos con una suscripción mensual o anual (una cantidad mensual que no se acumula; 7 créditos durante la prueba gratuita) o con el paquete de 10 créditos (no caduca). Los cuentos de ejemplo no usan créditos. Más detalles en los <a href="{{link:terms}}">Términos de uso</a>.</p>
   </div>
 </details>
 
@@ -318,6 +325,7 @@
   <li>los créditos y su historial</li>
   <li>los registros de suscripción</li>
   <li>los eventos de uso</li>
+  <li>la respuesta de atribución de Apple Ads, si la hay</li>
 </ul>
 <h3>De este teléfono</h3>
 <ul>
@@ -332,7 +340,7 @@
   <li>Los créditos que queden se pierden y no se pueden recuperar.</li>
   <li>Apple y RevenueCat guardan sus propios registros de tus compras según sus políticas.</li>
   <li>Un registro de los avisos de compra que recibimos se conserva como pista de auditoría, sin vínculo con ninguna cuenta.</li>
-  <li>La marca de Apple DeviceCheck se queda en el iPhone, para que los cuentos gratis no se vuelvan a dar en él. No te identifica.</li>
+  <li>La marca de Apple DeviceCheck se queda en el iPhone, para que los créditos gratis, si los hay, no se vuelvan a dar en él. No te identifica.</li>
 </ul>
 
 <h2>¿Ya desinstalaste la app?</h2>

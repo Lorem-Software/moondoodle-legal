@@ -24,7 +24,7 @@ LANGS = ["en", "tr", "es", "de"]
 PAGES = ["index", "privacy", "terms", "support", "account-deletion"]
 UPDATED_ISO = "2026-11-26"
 # Pages changed since then carry their own date.
-UPDATED_ISO_BY_PAGE = {"privacy": "2026-12-11"}
+UPDATED_ISO_BY_PAGE = {"privacy": "2026-12-11", "terms": "2026-12-11"}
 
 UI = {
     "en": {

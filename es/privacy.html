@@ -74,12 +74,18 @@
 
   <dt>Eventos de uso (nuestra propia medición)</dt>
   <dd>
-    <p>Para saber dónde falla la app y mejorarla, la app y nuestro servidor registran eventos sencillos, como "app abierta", "dibujo capturado" (cámara, fotos o ejemplo), "cuento iniciado", "cuento terminado", "pantalla de compra vista", compras, pruebas y errores. Cada evento contiene su nombre, la hora, la versión de la app, el idioma y la región configurados en tu teléfono, el país de tu cuenta del App Store y unos pocos valores fijos, como un número, una duración o una opción de una lista.</p>
+    <p>Para saber dónde falla la app y mejorarla, la app y nuestro servidor registran eventos sencillos, como "app abierta", "dibujo capturado" (cámara, fotos o ejemplo), "cuento de ejemplo reproducido", "cuento iniciado", "cuento terminado", "recordatorio activado o desactivado" (con la hora elegida), "pantalla de compra vista", compras, pruebas y errores. Cada evento contiene su nombre, la hora, la versión de la app, el idioma y la región configurados en tu teléfono, el país de tu cuenta del App Store y unos pocos valores fijos, como un número, una duración o una opción de una lista.</p>
     <p>Los eventos nunca contienen nombres, texto libre, nada sobre el dibujo, un identificador de publicidad ni un identificador del dispositivo. Solo se envían a nuestro propio servidor, nunca a una empresa de analítica. Se borran a los 400 días, o en el momento en que eliminas la cuenta.</p>
   </dd>
 
-  <dt>Cuentos gratis y Apple DeviceCheck</dt>
-  <dd>Los cuentos gratis se dan una sola vez por iPhone. Para comprobarlo, la app pide a Apple un token de DeviceCheck de un solo uso, y nuestro servidor pregunta a Apple si este dispositivo ya recibió los cuentos gratis y, si no, lo marca. Apple guarda esa marca para nuestra app en el dispositivo; no nos dice quién eres. No guardamos el token ni ningún identificador del dispositivo.</dd>
+  <dt>Aviso de la hora del cuento</dt>
+  <dd>Un recordatorio diario opcional a la hora que elijas. La app lo ofrece una vez cuando termina un cuento, y puedes activarlo, desactivarlo o cambiar la hora en Ajustes. Al activarlo, iOS te pregunta si Moondoodle puede enviarte notificaciones. El recordatorio es una notificación local que iOS programa en tu iPhone: no se crea ningún token de notificaciones push, y ni el recordatorio ni su hora se envían a nuestro servidor, salvo el evento de uso que indica que se activó o desactivó (con la hora).</dd>
+
+  <dt>Créditos gratis y Apple DeviceCheck</dt>
+  <dd>Los créditos gratis que ofrezcamos a usuarios nuevos se dan una sola vez por iPhone. Para comprobarlo, la app pide a Apple un token de DeviceCheck de un solo uso, y nuestro servidor pregunta a Apple si este dispositivo ya recibió créditos gratis y, si no, lo marca. Apple guarda esa marca para nuestra app en el dispositivo; no nos dice quién eres. No guardamos el token ni ningún identificador del dispositivo.</dd>
+
+  <dt>Atribución de Apple Ads</dt>
+  <dd>Una vez por instalación, la app pide al framework AdServices de Apple un token de atribución y lo envía a nuestro servidor, que a su vez lo envía a Apple. Apple solo responde si la app se instaló desde una campaña de Apple Ads y, en ese caso, los identificadores de la campaña, el grupo de anuncios, la palabra clave y el anuncio, el país o la región de la campaña, la fecha en que se tocó el anuncio y el tipo de instalación (por ejemplo, primera descarga o nueva descarga). Guardamos esa respuesta con tu cuenta y también la registramos como evento de uso (si la instalación vino de Apple Ads y la campaña). Ambas cosas se borran con la cuenta. No guardamos el token. No contiene ningún identificador de publicidad ni nada sobre ti, y no necesita el permiso de seguimiento.</dd>
 
   <dt>Límites y costes</dt>
   <dd>Cuántos cuentos ha hecho una cuenta cada día (para el límite diario) y lo que nos ha costado cada análisis y cada cuento. Los totales diarios de todos los usuarios no contienen datos personales.</dd>
@@ -102,16 +108,16 @@
   <dt>RevenueCat — compras dentro de la app</dt>
   <dd>Gestiona las suscripciones y el paquete de créditos. Recibe tu identificador de cuenta anónimo y los registros de compra que facilita Apple (producto, transacción, fechas, renovaciones y reembolsos) y avisa a nuestro servidor cuando corresponden créditos. <a href="https://www.revenuecat.com/privacy">Política de privacidad de RevenueCat</a></dd>
 
-  <dt>Apple — App Store y DeviceCheck</dt>
-  <dd>Apple gestiona los pagos, las suscripciones y los reembolsos a través de tu Apple ID, y opera DeviceCheck como se describe arriba. <a href="https://www.apple.com/es/legal/privacy/">Política de privacidad de Apple</a></dd>
+  <dt>Apple — App Store, DeviceCheck y AdServices</dt>
+  <dd>Apple gestiona los pagos, las suscripciones y los reembolsos a través de tu Apple ID, y opera DeviceCheck y la atribución de Apple Ads (AdServices) como se describe arriba. <a href="https://www.apple.com/es/legal/privacy/">Política de privacidad de Apple</a></dd>
 </dl>
-<p>Estos proveedores pueden tratar datos fuera de tu país, por ejemplo en Japón y Estados Unidos. No vendemos datos, no los compartimos con fines publicitarios y no usamos herramientas de publicidad ni de analítica de terceros.</p>
+<p>Estos proveedores pueden tratar datos fuera de tu país, por ejemplo en Japón y Estados Unidos. No vendemos datos, no los compartimos con fines publicitarios y no usamos herramientas de publicidad ni de analítica de terceros. La atribución de Apple Ads descrita arriba solo nos dice si una instalación vino de una campaña de Apple Ads; no es seguimiento entre apps.</p>
 
 <h2>4. Cuánto tiempo guardamos los datos</h2>
 <ul>
   <li><strong>Foto del dibujo:</strong> no se guarda en nuestros servidores. En tu teléfono, hasta que elimines la cuenta o desinstales la app.</li>
   <li><strong>Audio de la narración en nuestro servidor:</strong> se borra cuando tiene más de 24 horas. En tu teléfono, hasta que elimines la cuenta o desinstales la app.</li>
-  <li><strong>Cuenta, ajustes, análisis, personajes, cuentos, créditos y estado de la suscripción:</strong> hasta que elimines la cuenta.</li>
+  <li><strong>Cuenta, ajustes, análisis, personajes, cuentos, créditos, estado de la suscripción y respuesta de atribución de Apple Ads:</strong> hasta que elimines la cuenta.</li>
   <li><strong>Eventos de uso:</strong> 400 días, o hasta que elimines la cuenta si es antes.</li>
   <li><strong>Registro de avisos de la tienda:</strong> un registro de qué avisos de compra recibimos y qué hicimos con ellos. Cuando eliminas la cuenta, estos registros se conservan como pista de auditoría, pero ya no están vinculados a ninguna cuenta.</li>
   <li><strong>Apple y RevenueCat</strong> guardan sus propios registros de compra según sus políticas. Eliminar tu cuenta de Moondoodle no los borra.</li>
@@ -124,11 +130,11 @@
 
 <h2>6. Tus opciones y derechos</h2>
 <ul>
-  <li>Cambia tus ajustes o quita el apodo cuando quieras en los Ajustes de la app.</li>
+  <li>Cambia tus ajustes, activa o desactiva el aviso de la hora del cuento o quita el apodo cuando quieras en los Ajustes de la app.</li>
   <li>Elimina la cuenta y todos sus datos desde la app (<a href="../es/account-deletion.html">cómo</a>).</li>
   <li>Según dónde vivas (por ejemplo, con el RGPD en la UE y el Reino Unido), puedes tener derecho a acceder a tus datos, corregirlos, borrarlos o llevártelos, a oponerte a su uso o limitarlo, y a reclamar ante tu autoridad de protección de datos (en España, la AEPD). Escríbenos a <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a>. Como las cuentas son anónimas, puede que te pidamos hacer la solicitud desde la app (por ejemplo, la eliminación) para encontrar los datos correctos.</li>
 </ul>
-<p>Usamos tus datos para prestar el servicio que pides (analizar el dibujo, escribir y narrar cuentos, gestionar créditos y compras) y, en el caso de los eventos de uso y los registros de costes, por nuestro interés legítimo en que la app funcione, sea segura y tenga un coste razonable.</p>
+<p>Usamos tus datos para prestar el servicio que pides (analizar el dibujo, escribir y narrar cuentos, gestionar créditos y compras) y, en el caso de los eventos de uso, los registros de costes y la atribución de Apple Ads, por nuestro interés legítimo en que la app funcione, sea segura y tenga un coste razonable.</p>
 
 <h2>7. Seguridad</h2>
 <p>Los datos viajan por conexiones cifradas. En nuestro servidor, cada cuenta solo puede leer sus propios datos, y las claves de nuestros proveedores se guardan en el servidor, nunca en la app. Ningún sistema es totalmente seguro, pero guardamos pocos datos.</p>

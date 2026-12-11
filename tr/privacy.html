@@ -74,12 +74,18 @@
 
   <dt>Kullanım olayları (kendi ölçümümüz)</dt>
   <dd>
-    <p>Uygulamanın nerede aksadığını bulmak ve onu iyileştirmek için uygulama ve sunucumuz basit olaylar kaydeder: "uygulama açıldı", "resim çekildi" (kamera, fotoğraf arşivi ya da örnek), "masal başladı", "masal bitti", "satın alma ekranı görüldü", satın alımlar, denemeler ve hatalar gibi. Her olayda adı, zamanı, uygulama sürümü, telefonunuzun dil ve bölge ayarı, App Store hesabınızın ülkesi ve sayı, süre ya da bir listeden seçim gibi birkaç sabit değer bulunur.</p>
+    <p>Uygulamanın nerede aksadığını bulmak ve onu iyileştirmek için uygulama ve sunucumuz basit olaylar kaydeder: "uygulama açıldı", "resim çekildi" (kamera, fotoğraf arşivi ya da örnek), "örnek masal dinlendi", "masal başladı", "masal bitti", "hatırlatıcı açıldı ya da kapatıldı" (seçilen saatle birlikte), "satın alma ekranı görüldü", satın alımlar, denemeler ve hatalar gibi. Her olayda adı, zamanı, uygulama sürümü, telefonunuzun dil ve bölge ayarı, App Store hesabınızın ülkesi ve sayı, süre ya da bir listeden seçim gibi birkaç sabit değer bulunur.</p>
     <p>Olaylarda asla ad, serbest metin, resimle ilgili bir bilgi, reklam kimliği ya da cihaz kimliği bulunmaz. Yalnızca kendi sunucumuza gider, hiçbir analitik şirketine gitmez. 400 gün sonra, hesabı silerseniz hemen silinir.</p>
   </dd>
 
-  <dt>Ücretsiz masallar ve Apple DeviceCheck</dt>
-  <dd>Ücretsiz masallar her iPhone'a bir kez verilir. Bunu kontrol etmek için uygulama Apple'dan tek kullanımlık bir DeviceCheck jetonu alır; sunucumuz Apple'a bu cihazın ücretsiz masalları daha önce alıp almadığını sorar ve almadıysa cihazı işaretler. Apple bu işareti uygulamamız için cihazda tutar; bize kim olduğunuzu söylemez. Jetonu ya da herhangi bir cihaz kimliğini saklamayız.</dd>
+  <dt>Masal vakti hatırlatması</dt>
+  <dd>Seçtiğiniz saatte gelen, isteğe bağlı günlük bir hatırlatma. Uygulama bunu bir masal bittikten sonra bir kez önerir; Ayarlar'dan açıp kapatabilir ya da saatini değiştirebilirsiniz. Açtığınızda iOS, Moondoodle'ın bildirim gönderip gönderemeyeceğini sorar. Hatırlatıcı, iOS'un iPhone'unuzda planladığı yerel bir bildirimdir: anlık bildirim (push) jetonu oluşturulmaz; hatırlatıcı ve saati sunucumuza gönderilmez, yalnızca açıldığını ya da kapatıldığını (saatiyle birlikte) bildiren kullanım olayı gider.</dd>
+
+  <dt>Ücretsiz krediler ve Apple DeviceCheck</dt>
+  <dd>Yeni kullanıcılara sunduğumuz ücretsiz krediler, varsa, her iPhone'a bir kez verilir. Bunu kontrol etmek için uygulama Apple'dan tek kullanımlık bir DeviceCheck jetonu alır; sunucumuz Apple'a bu cihazın daha önce ücretsiz kredi alıp almadığını sorar ve almadıysa cihazı işaretler. Apple bu işareti uygulamamız için cihazda tutar; bize kim olduğunuzu söylemez. Jetonu ya da herhangi bir cihaz kimliğini saklamayız.</dd>
+
+  <dt>Apple Ads ilişkilendirmesi</dt>
+  <dd>Uygulama her kurulumda bir kez Apple'ın AdServices çerçevesinden bir ilişkilendirme jetonu alır ve sunucumuza gönderir; sunucumuz da onu Apple'a iletir. Apple yalnızca uygulamanın bir Apple Ads kampanyasından kurulup kurulmadığını ve öyleyse kampanya, reklam grubu, anahtar kelime ve reklam kimliklerini, kampanyanın ülkesini ya da bölgesini, reklama dokunulduğu tarihi ve kurulum türünü (örneğin ilk indirme ya da yeniden indirme) bildirir. Bu cevabı hesabınızla birlikte saklarız ve bir kullanım olayı olarak da kaydederiz (kurulumun Apple Ads'ten gelip gelmediği ve kampanya). İkisi de hesapla birlikte silinir. Jetonu saklamayız. Jetonda reklam kimliği ya da sizinle ilgili hiçbir bilgi yoktur ve takip izni gerektirmez.</dd>
 
   <dt>Sınırlar ve maliyetler</dt>
   <dd>Bir hesabın her gün kaç masal yaptığı (günlük sınır için) ve her analiz ile masalın bize maliyeti. Tüm kullanıcıların günlük toplamları kişisel veri içermez.</dd>
@@ -102,16 +108,16 @@
   <dt>RevenueCat — uygulama içi satın alımlar</dt>
   <dd>Abonelikleri ve kredi paketini yönetir. Anonim hesap kimliğinizi ve Apple'ın verdiği satın alma kayıtlarını (ürün, işlem, tarihler, yenilemeler ve iadeler) alır; kredi verilmesi gerektiğinde sunucumuza bildirir. <a href="https://www.revenuecat.com/privacy">RevenueCat gizlilik politikası</a></dd>
 
-  <dt>Apple — App Store ve DeviceCheck</dt>
-  <dd>Apple ödemeleri, abonelikleri ve iadeleri Apple Kimliğiniz üzerinden yürütür ve DeviceCheck'i yukarıda anlatıldığı gibi çalıştırır. <a href="https://www.apple.com/tr/legal/privacy/">Apple gizlilik politikası</a></dd>
+  <dt>Apple — App Store, DeviceCheck ve AdServices</dt>
+  <dd>Apple ödemeleri, abonelikleri ve iadeleri Apple Kimliğiniz üzerinden yürütür; DeviceCheck'i ve Apple Ads ilişkilendirmesini (AdServices) yukarıda anlatıldığı gibi çalıştırır. <a href="https://www.apple.com/tr/legal/privacy/">Apple gizlilik politikası</a></dd>
 </dl>
-<p>Bu sağlayıcılar veriyi ülkeniz dışında, örneğin Japonya ve Amerika Birleşik Devletleri'nde işleyebilir. Veri satmayız, reklam için paylaşmayız ve hiçbir üçüncü taraf reklam ya da analitik aracı kullanmayız.</p>
+<p>Bu sağlayıcılar veriyi ülkeniz dışında, örneğin Japonya ve Amerika Birleşik Devletleri'nde işleyebilir. Veri satmayız, reklam için paylaşmayız ve hiçbir üçüncü taraf reklam ya da analitik aracı kullanmayız. Yukarıda anlatılan Apple Ads ilişkilendirmesi bize yalnızca bir kurulumun Apple Ads kampanyasından gelip gelmediğini söyler; uygulamalar arası takip değildir.</p>
 
 <h2>4. Veriyi ne kadar saklıyoruz</h2>
 <ul>
   <li><strong>Resmin fotoğrafı:</strong> sunucularımızda saklanmaz. Telefonunuzda, hesabı silene ya da uygulamayı kaldırana kadar durur.</li>
   <li><strong>Sunucumuzdaki seslendirme:</strong> 24 saatten eski olunca silinir. Telefonunuzda, hesabı silene ya da uygulamayı kaldırana kadar durur.</li>
-  <li><strong>Hesap, ayarlar, analizler, karakterler, masallar, krediler ve abonelik durumu:</strong> hesabı silene kadar.</li>
+  <li><strong>Hesap, ayarlar, analizler, karakterler, masallar, krediler, abonelik durumu ve Apple Ads ilişkilendirme cevabı:</strong> hesabı silene kadar.</li>
   <li><strong>Kullanım olayları:</strong> 400 gün; hesabı daha önce silerseniz o zamana kadar.</li>
   <li><strong>Mağaza bildirim kaydı:</strong> hangi satın alma bildirimlerini aldığımızın ve onlarla ne yaptığımızın kaydı. Hesabı sildiğinizde bu kayıtlar denetim izi olarak kalır ama artık hiçbir hesaba bağlı olmaz.</li>
   <li><strong>Apple ve RevenueCat</strong> kendi satın alma kayıtlarını kendi politikalarına göre saklar. Moondoodle hesabınızı silmek bunları silmez.</li>
@@ -124,11 +130,11 @@
 
 <h2>6. Seçenekleriniz ve haklarınız</h2>
 <ul>
-  <li>Ayarlarınızı istediğiniz zaman uygulamanın Ayarlar bölümünden değiştirebilir, takma adı kaldırabilirsiniz.</li>
+  <li>Ayarlarınızı istediğiniz zaman uygulamanın Ayarlar bölümünden değiştirebilir, uyku vakti hatırlatıcısını açıp kapatabilir, takma adı kaldırabilirsiniz.</li>
   <li>Hesabı ve tüm verilerini uygulamanın içinden silebilirsiniz (<a href="../tr/account-deletion.html">nasıl</a>).</li>
   <li>Yaşadığınız yere göre (örneğin Türkiye'de KVKK'nın 11. maddesi, AB ve Birleşik Krallık'ta GDPR) verilerinize erişme, düzeltme, silme ya da aktarma, işlenmesine itiraz etme ya da kısıtlanmasını isteme ve veri koruma kurumuna (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette bulunma haklarınız olabilir. <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a> adresine yazın. Hesaplar anonim olduğundan doğru veriyi bulabilmemiz için talebi (örneğin silmeyi) uygulamadan yapmanızı isteyebiliriz.</li>
 </ul>
-<p>Verilerinizi istediğiniz hizmeti sunmak için (resmi analiz etmek, masal yazmak ve seslendirmek, kredileri ve satın alımları yönetmek) kullanırız; kullanım olayları ve maliyet kayıtları için dayanağımız, uygulamayı çalışır, güvenli ve makul maliyetli tutmaktaki meşru menfaatimizdir.</p>
+<p>Verilerinizi istediğiniz hizmeti sunmak için (resmi analiz etmek, masal yazmak ve seslendirmek, kredileri ve satın alımları yönetmek) kullanırız; kullanım olayları, maliyet kayıtları ve Apple Ads ilişkilendirmesi için dayanağımız, uygulamayı çalışır, güvenli ve makul maliyetli tutmaktaki meşru menfaatimizdir.</p>
 
 <h2>7. Güvenlik</h2>
 <p>Veriler şifreli bağlantılarla taşınır. Sunucumuzda her hesap yalnızca kendi verisini okuyabilir; sağlayıcılarımızın anahtarları uygulamada değil, sunucuda tutulur. Hiçbir sistem kusursuz değildir, ama tuttuğumuz veriyi az tutarız.</p>

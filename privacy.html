@@ -74,12 +74,18 @@
 
   <dt>Usage events (our own measurement)</dt>
   <dd>
-    <p>To find where the app fails and improve it, the app and our server record simple events, such as "app opened", "drawing taken" (camera, photo library or sample), "story started", "story finished", "purchase screen viewed", purchases, trials and errors. Each event holds its name, the time, the app version, the language and region your phone is set to, the country of your App Store account and a few fixed values such as a count, a duration or a choice from a list.</p>
+    <p>To find where the app fails and improve it, the app and our server record simple events, such as "app opened", "drawing taken" (camera, photo library or sample), "sample story played", "story started", "story finished", "reminder turned on or off" (with the hour chosen), "purchase screen viewed", purchases, trials and errors. Each event holds its name, the time, the app version, the language and region your phone is set to, the country of your App Store account and a few fixed values such as a count, a duration or a choice from a list.</p>
     <p>Events never contain names, free text, anything about the drawing, an advertising ID or a device ID. They are sent only to our own server, never to an analytics company. They are deleted after 400 days, or straight away if you delete the account.</p>
   </dd>
 
-  <dt>Free stories and Apple DeviceCheck</dt>
-  <dd>The free stories are given once per iPhone. To check this, the app asks Apple for a single-use DeviceCheck token, and our server asks Apple whether this device has already received the free stories and, if not, marks it. Apple keeps that mark for our app on the device; it does not tell us who you are. We do not store the token or any device identifier.</dd>
+  <dt>Story-time reminder</dt>
+  <dd>An optional daily reminder at an hour you choose. The app offers it once after a story ends, and you can turn it on or off, or change the hour, in Settings. When you turn it on, iOS asks whether Moondoodle may send notifications. The reminder is a local notification that iOS schedules on your iPhone: no push token is created, and the reminder and its hour are not sent to our server, apart from the usage event that it was turned on or off (with the hour).</dd>
+
+  <dt>Free credits and Apple DeviceCheck</dt>
+  <dd>Any free credits we offer to new users are given once per iPhone. To check this, the app asks Apple for a single-use DeviceCheck token, and our server asks Apple whether this device has already received free credits and, if not, marks it. Apple keeps that mark for our app on the device; it does not tell us who you are. We do not store the token or any device identifier.</dd>
+
+  <dt>Apple Ads attribution</dt>
+  <dd>Once per install, the app asks Apple's AdServices framework for an attribution token and sends it to our server, which sends it on to Apple. Apple answers only whether the app was installed from an Apple Ads campaign and, if so, the campaign, ad group, keyword and ad IDs, the country or region of the campaign, the date the ad was tapped and the type of install (for example a first download or a re-download). We store that answer with your account and also record it as a usage event (whether the install came from Apple Ads, and the campaign). Both are deleted with the account. We do not store the token. It contains no advertising identifier and nothing about you, and it does not need the permission to track.</dd>
 
   <dt>Limits and costs</dt>
   <dd>How many stories an account made each day (for the daily limit) and what each analysis and story cost us. Daily totals across all users contain no personal data.</dd>
@@ -102,16 +108,16 @@
   <dt>RevenueCat — in-app purchases</dt>
   <dd>Manages subscriptions and the credit pack. It receives your anonymous account ID and the purchase records Apple provides (product, transaction, dates, renewals and refunds) and tells our server when credits are due. <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a></dd>
 
-  <dt>Apple — App Store and DeviceCheck</dt>
-  <dd>Apple handles payments, subscriptions and refunds through your Apple ID, and runs DeviceCheck as described above. <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a></dd>
+  <dt>Apple — App Store, DeviceCheck and AdServices</dt>
+  <dd>Apple handles payments, subscriptions and refunds through your Apple ID, and runs DeviceCheck and Apple Ads attribution (AdServices) as described above. <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a></dd>
 </dl>
-<p>These providers may process data outside your country, for example in Japan and the United States. We do not sell data, share it for advertising or use any third-party advertising or analytics tools.</p>
+<p>These providers may process data outside your country, for example in Japan and the United States. We do not sell data, share it for advertising or use any third-party advertising or analytics tools. The Apple Ads attribution described above only tells us whether an install came from an Apple Ads campaign; it is not tracking across apps.</p>
 
 <h2>4. How long we keep data</h2>
 <ul>
   <li><strong>Photo of the drawing:</strong> not stored on our servers. On your phone until you delete the account or remove the app.</li>
   <li><strong>Narration audio on our server:</strong> deleted once it is older than 24 hours. On your phone until you delete the account or remove the app.</li>
-  <li><strong>Account, settings, analyses, characters, stories, credits and subscription status:</strong> until you delete the account.</li>
+  <li><strong>Account, settings, analyses, characters, stories, credits, subscription status and the Apple Ads attribution answer:</strong> until you delete the account.</li>
   <li><strong>Usage events:</strong> 400 days, or until you delete the account if that is sooner.</li>
   <li><strong>Store notifications log:</strong> a record of which purchase notifications we received and what we did with them. When you delete the account, these records stay as an audit trail but are no longer linked to any account.</li>
   <li><strong>Apple and RevenueCat</strong> keep their own purchase records under their own policies. Deleting your Moondoodle account does not delete them.</li>
@@ -124,11 +130,11 @@
 
 <h2>6. Your choices and rights</h2>
 <ul>
-  <li>Change your settings or remove the nickname at any time in the app's Settings.</li>
+  <li>Change your settings, turn the story-time reminder on or off, or remove the nickname at any time in the app's Settings.</li>
   <li>Delete the account and all its data in the app (<a href="account-deletion.html">how</a>).</li>
   <li>Depending on where you live (for example under the GDPR in the EU and UK, or KVKK in Türkiye), you may have the right to access, correct, delete or export your data, to object to or restrict its use, and to complain to your data protection authority. Write to us at <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a>. Because accounts are anonymous, we may need you to make the request from the app (for example, deletion) so we can find the right data.</li>
 </ul>
-<p>We use your data to provide the service you asked for (analysing the drawing, writing and narrating stories, managing credits and purchases), and, for usage events and cost records, on the basis of our legitimate interest in keeping the app working, safe and affordable.</p>
+<p>We use your data to provide the service you asked for (analysing the drawing, writing and narrating stories, managing credits and purchases), and, for usage events, cost records and Apple Ads attribution, on the basis of our legitimate interest in keeping the app working, safe and affordable.</p>
 
 <h2>7. Security</h2>
 <p>Data travels over encrypted connections. On our server, each account can read only its own data, and the keys for our providers are kept on the server, never in the app. No system is perfectly secure, but we keep what we hold small.</p>

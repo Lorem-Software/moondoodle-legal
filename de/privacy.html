@@ -74,12 +74,18 @@
 
   <dt>Nutzungsereignisse (unsere eigene Messung)</dt>
   <dd>
-    <p>Um herauszufinden, wo die App hakt, und sie zu verbessern, erfassen die App und unser Server einfache Ereignisse, etwa "App geöffnet", "Bild aufgenommen" (Kamera, Fotomediathek oder Beispiel), "Geschichte gestartet", "Geschichte beendet", "Kaufbildschirm angesehen", Käufe, Testphasen und Fehler. Jedes Ereignis enthält seinen Namen, die Uhrzeit, die App-Version, die auf Ihrem Telefon eingestellte Sprache und Region, das Land Ihres App-Store-Kontos und wenige feste Werte wie eine Anzahl, eine Dauer oder eine Auswahl aus einer Liste.</p>
+    <p>Um herauszufinden, wo die App hakt, und sie zu verbessern, erfassen die App und unser Server einfache Ereignisse, etwa "App geöffnet", "Bild aufgenommen" (Kamera, Fotomediathek oder Beispiel), "Beispielgeschichte abgespielt", "Geschichte gestartet", "Geschichte beendet", "Erinnerung ein- oder ausgeschaltet" (mit der gewählten Uhrzeit), "Kaufbildschirm angesehen", Käufe, Testphasen und Fehler. Jedes Ereignis enthält seinen Namen, die Uhrzeit, die App-Version, die auf Ihrem Telefon eingestellte Sprache und Region, das Land Ihres App-Store-Kontos und wenige feste Werte wie eine Anzahl, eine Dauer oder eine Auswahl aus einer Liste.</p>
     <p>Ereignisse enthalten nie Namen, freien Text, Angaben zum Bild, eine Werbe-ID oder eine Geräte-ID. Sie gehen nur an unseren eigenen Server, nie an ein Analyseunternehmen. Sie werden nach 400 Tagen gelöscht, oder sofort, wenn Sie das Konto löschen.</p>
   </dd>
 
-  <dt>Gratis-Geschichten und Apple DeviceCheck</dt>
-  <dd>Die Gratis-Geschichten gibt es einmal pro iPhone. Um das zu prüfen, holt die App bei Apple ein einmal verwendbares DeviceCheck-Token; unser Server fragt Apple, ob dieses Gerät die Gratis-Geschichten schon erhalten hat, und markiert es, falls nicht. Apple speichert diese Markierung für unsere App zum Gerät; Apple teilt uns nicht mit, wer Sie sind. Wir speichern weder das Token noch eine Gerätekennung.</dd>
+  <dt>Erinnerung zur Geschichtenzeit</dt>
+  <dd>Eine freiwillige tägliche Erinnerung zu einer Uhrzeit, die Sie wählen. Die App bietet sie einmal nach dem Ende einer Geschichte an; in den Einstellungen können Sie sie ein- oder ausschalten oder die Uhrzeit ändern. Wenn Sie sie einschalten, fragt iOS, ob Moondoodle Mitteilungen senden darf. Die Erinnerung ist eine lokale Mitteilung, die iOS auf Ihrem iPhone plant: Es wird kein Push-Token erzeugt, und weder die Erinnerung noch ihre Uhrzeit gehen an unseren Server, abgesehen vom Nutzungsereignis, dass sie ein- oder ausgeschaltet wurde (mit der Uhrzeit).</dd>
+
+  <dt>Gratis-Guthaben und Apple DeviceCheck</dt>
+  <dd>Gratis-Guthaben, das wir neuen Nutzern anbieten, gibt es einmal pro iPhone. Um das zu prüfen, holt die App bei Apple ein einmal verwendbares DeviceCheck-Token; unser Server fragt Apple, ob dieses Gerät schon Gratis-Guthaben erhalten hat, und markiert es, falls nicht. Apple speichert diese Markierung für unsere App zum Gerät; Apple teilt uns nicht mit, wer Sie sind. Wir speichern weder das Token noch eine Gerätekennung.</dd>
+
+  <dt>Apple-Ads-Attribution</dt>
+  <dd>Einmal pro Installation holt die App über Apples AdServices-Framework ein Attributions-Token und sendet es an unseren Server, der es an Apple weitergibt. Apple antwortet nur, ob die App über eine Apple-Ads-Kampagne installiert wurde, und falls ja, mit den IDs von Kampagne, Anzeigengruppe, Keyword und Anzeige, dem Land oder der Region der Kampagne, dem Datum, an dem die Anzeige angetippt wurde, und der Art der Installation (etwa Erstdownload oder erneuter Download). Wir speichern diese Antwort mit Ihrem Konto und erfassen sie auch als Nutzungsereignis (ob die Installation über Apple Ads kam, und die Kampagne). Beides wird mit dem Konto gelöscht. Das Token speichern wir nicht. Es enthält keine Werbe-ID und nichts über Sie und braucht keine Tracking-Erlaubnis.</dd>
 
   <dt>Limits und Kosten</dt>
   <dd>Wie viele Geschichten ein Konto pro Tag erstellt hat (für das Tageslimit) und was uns jede Analyse und jede Geschichte gekostet hat. Tagessummen über alle Nutzer enthalten keine personenbezogenen Daten.</dd>
@@ -102,16 +108,16 @@
   <dt>RevenueCat — In-App-Käufe</dt>
   <dd>Verwaltet Abos und das Guthabenpaket. Erhält Ihre anonyme Konto-ID und die Kaufdaten, die Apple bereitstellt (Produkt, Transaktion, Daten, Verlängerungen und Erstattungen), und teilt unserem Server mit, wann Guthaben fällig ist. <a href="https://www.revenuecat.com/privacy">Datenschutzerklärung von RevenueCat</a></dd>
 
-  <dt>Apple — App Store und DeviceCheck</dt>
-  <dd>Apple wickelt Zahlungen, Abos und Erstattungen über Ihre Apple-ID ab und betreibt DeviceCheck wie oben beschrieben. <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie von Apple</a></dd>
+  <dt>Apple — App Store, DeviceCheck und AdServices</dt>
+  <dd>Apple wickelt Zahlungen, Abos und Erstattungen über Ihre Apple-ID ab und betreibt DeviceCheck und die Apple-Ads-Attribution (AdServices) wie oben beschrieben. <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie von Apple</a></dd>
 </dl>
-<p>Diese Dienstleister können Daten außerhalb Ihres Landes verarbeiten, zum Beispiel in Japan und den USA. Wir verkaufen keine Daten, geben sie nicht für Werbung weiter und nutzen keine Werbe- oder Analysewerkzeuge von Dritten.</p>
+<p>Diese Dienstleister können Daten außerhalb Ihres Landes verarbeiten, zum Beispiel in Japan und den USA. Wir verkaufen keine Daten, geben sie nicht für Werbung weiter und nutzen keine Werbe- oder Analysewerkzeuge von Dritten. Die oben beschriebene Apple-Ads-Attribution sagt uns nur, ob eine Installation über eine Apple-Ads-Kampagne kam; sie ist kein App-übergreifendes Tracking.</p>
 
 <h2>4. Wie lange wir Daten speichern</h2>
 <ul>
   <li><strong>Foto des Bildes:</strong> nicht auf unseren Servern. Auf Ihrem Telefon, bis Sie das Konto löschen oder die App entfernen.</li>
   <li><strong>Audio der Erzählung auf unserem Server:</strong> wird gelöscht, sobald es älter als 24 Stunden ist. Auf Ihrem Telefon, bis Sie das Konto löschen oder die App entfernen.</li>
-  <li><strong>Konto, Einstellungen, Analysen, Figuren, Geschichten, Guthaben und Abo-Status:</strong> bis Sie das Konto löschen.</li>
+  <li><strong>Konto, Einstellungen, Analysen, Figuren, Geschichten, Guthaben, Abo-Status und die Antwort zur Apple-Ads-Attribution:</strong> bis Sie das Konto löschen.</li>
   <li><strong>Nutzungsereignisse:</strong> 400 Tage, oder bis zur Löschung des Kontos, falls früher.</li>
   <li><strong>Protokoll der Store-Benachrichtigungen:</strong> ein Verzeichnis, welche Kaufbenachrichtigungen wir erhalten und was wir damit getan haben. Wenn Sie das Konto löschen, bleiben diese Einträge als Prüfpfad erhalten, sind aber mit keinem Konto mehr verknüpft.</li>
   <li><strong>Apple und RevenueCat</strong> speichern ihre eigenen Kaufdaten nach ihren eigenen Richtlinien. Das Löschen Ihres Moondoodle-Kontos löscht diese nicht.</li>
@@ -124,11 +130,11 @@
 
 <h2>6. Ihre Möglichkeiten und Rechte</h2>
 <ul>
-  <li>Ändern Sie Ihre Einstellungen oder entfernen Sie den Spitznamen jederzeit in den Einstellungen der App.</li>
+  <li>Ändern Sie Ihre Einstellungen, schalten Sie die Erinnerung zur Geschichtenzeit ein oder aus oder entfernen Sie den Spitznamen jederzeit in den Einstellungen der App.</li>
   <li>Löschen Sie das Konto und alle Daten in der App (<a href="../de/account-deletion.html">so geht's</a>).</li>
   <li>Je nach Wohnort (zum Beispiel nach der DSGVO in der EU) haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit, auf Widerspruch gegen die Verarbeitung oder deren Einschränkung sowie auf Beschwerde bei einer Datenschutzaufsichtsbehörde. Schreiben Sie an <a href="mailto:info@loremsoftware.com">info@loremsoftware.com</a>. Da Konten anonym sind, bitten wir Sie unter Umständen, die Anfrage (zum Beispiel die Löschung) in der App zu stellen, damit wir die richtigen Daten finden.</li>
 </ul>
-<p>Wir verarbeiten Ihre Daten, um den von Ihnen gewünschten Dienst zu erbringen (Bild analysieren, Geschichten schreiben und vorlesen, Guthaben und Käufe verwalten; Art. 6 Abs. 1 lit. b DSGVO) und, bei Nutzungsereignissen und Kostenaufzeichnungen, aufgrund unseres berechtigten Interesses, die App funktionsfähig, sicher und bezahlbar zu halten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>Wir verarbeiten Ihre Daten, um den von Ihnen gewünschten Dienst zu erbringen (Bild analysieren, Geschichten schreiben und vorlesen, Guthaben und Käufe verwalten; Art. 6 Abs. 1 lit. b DSGVO) und, bei Nutzungsereignissen, Kostenaufzeichnungen und der Apple-Ads-Attribution, aufgrund unseres berechtigten Interesses, die App funktionsfähig, sicher und bezahlbar zu halten (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
 <h2>7. Sicherheit</h2>
 <p>Daten werden über verschlüsselte Verbindungen übertragen. Auf unserem Server kann jedes Konto nur seine eigenen Daten lesen, und die Schlüssel unserer Dienstleister liegen auf dem Server, nie in der App. Kein System ist vollkommen sicher, aber wir halten die gespeicherten Daten gering.</p>
