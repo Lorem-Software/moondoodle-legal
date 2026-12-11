@@ -23,6 +23,8 @@ BASE_URL = "https://lorem-software.github.io/moondoodle-legal/"
 LANGS = ["en", "tr", "es", "de"]
 PAGES = ["index", "privacy", "terms", "support", "account-deletion"]
 UPDATED_ISO = "2026-11-26"
+# Pages changed since then carry their own date.
+UPDATED_ISO_BY_PAGE = {"privacy": "2026-12-11"}
 
 UI = {
     "en": {
@@ -128,7 +130,7 @@ def render(lang: str, page: str, content: dict[str, str]) -> str:
         current = ' aria-current="page"' if target == page else ""
         nav_links.append(f'<a href="{rel(lang, path_for(lang, target))}"{current}>{ui["nav"][target]}</a>')
 
-    body = content["body"].replace("{{updated}}", f'<time datetime="{UPDATED_ISO}">').replace("{{/updated}}", "</time>")
+    body = content["body"].replace("{{updated}}", f'<time datetime="{UPDATED_ISO_BY_PAGE.get(page, UPDATED_ISO)}">').replace("{{/updated}}", "</time>")
     # Links inside content are written as {{link:privacy}} so they work from every folder.
     body = re.sub(r"\{\{link:([a-z-]+)\}\}", lambda m: rel(lang, path_for(lang, m.group(1))), body)
 
